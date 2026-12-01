@@ -1,5 +1,4 @@
-import { useTranslation } from "react-i18next";
-import { renderToStaticMarkup } from "react-dom/server";
+import { Trans, useTranslation } from "react-i18next";
 import "./Footer.css";
 
 export default function Footer() {
@@ -7,21 +6,7 @@ export default function Footer() {
 
   const orgLink =
     i18n.language === "fr" ? "https://verts.ch" : "https://gruene.ch";
-  const orgLinkTag = (
-    <a href={orgLink} target="_blank">
-      {t("org-name")}
-    </a>
-  );
-  const email = i18n.language === "fr" ? "verts@verts.ch" : "gruene@gruene.ch"
-
-  const githubLinkTag = (
-    <a
-      href="https://github.com/grueneschweiz/mailing.gruenetools.ch"
-      target="_blank"
-    >
-      GitHub
-    </a>
-  );
+  const email = i18n.language === "fr" ? "verts@verts.ch" : "gruene@gruene.ch";
 
   return (
     <footer className="footer">
@@ -35,7 +20,11 @@ export default function Footer() {
           />
         </a>
         <p>
-          <strong>{orgLinkTag}</strong>
+          <strong>
+            <a href={orgLink} target="_blank">
+              {t("org-name")}
+            </a>
+          </strong>
           <br />
           Waisenhausplatz 21
           <br />
@@ -46,15 +35,25 @@ export default function Footer() {
           </a>
         </p>
       </div>
-      <p
-        className="footer__credits"
-        dangerouslySetInnerHTML={{
-          __html:
-            t("imprint", { link: renderToStaticMarkup(orgLinkTag) }) +
-            "<br>" +
-            t("license", { link: renderToStaticMarkup(githubLinkTag) }),
-        }}
-      />
+      <p className="footer__credits">
+        <Trans
+          i18nKey="imprint"
+          values={{ orgName: t("org-name") }}
+          components={{ org: <a href={orgLink} target="_blank" /> }}
+        />
+        <br />
+        <Trans
+          i18nKey="license"
+          components={{
+            github: (
+              <a
+                href="https://github.com/grueneschweiz/mailing.gruenetools.ch"
+                target="_blank"
+              />
+            ),
+          }}
+        />
+      </p>
     </footer>
   );
 }

@@ -15,10 +15,15 @@ while respecting the user's language, and coping with missing data.
 
 ### Getting started
 
-1. Install [node 18](https://nodejs.org/)
-1. Install [yarn](https://yarnpkg.com/getting-started/install)
+1. Install [node](https://nodejs.org/) 20.19 or newer
+1. Install [yarn 1](https://classic.yarnpkg.com/en/docs/install)
 1. Run `yarn install` to fetch all dependencies
 1. Start dev server: `yarn run dev`
+1. Run the tests: `yarn test`
+
+The tests in `src/data-processor.test.ts` pin the generated address lines,
+greetings and reference numbers with snapshots. If a change of the output is
+intended, update the snapshots with `yarn test -u` and review the diff.
 
 ### The stack
 
@@ -29,14 +34,15 @@ single-page app.
 
 ### Deps
 
-- [SheetJS](https://docs.sheetjs.com/) for excel file processing
-  [react-dropzone](https://react-dropzone.js.org/) for drag-and-drop file
+- [SheetJS](https://docs.sheetjs.com/) for excel file processing (installed
+  from the SheetJS CDN, not from npm)
+- [react-dropzone](https://react-dropzone.js.org/) for drag-and-drop file
 - [iban](https://www.npmjs.com/package/iban) for IBAN validation
 - [i18next](https://www.i18next.com/) and
   [i18next-browser-languageDetector](https://github.com/i18next/i18next-browser-languageDetector) for
   localization.
 
-And of course React, Vite and Typescript 😅
+And of course React, Vite, Typescript and Vitest 😅
 
 ### Deploy
 

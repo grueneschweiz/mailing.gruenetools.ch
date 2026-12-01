@@ -1,6 +1,6 @@
 import "./Main.css";
 import "../../../i18n";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import Uploader from "./Uploader/Uploader";
 import IbanInput from "./IbanInput/IbanInput";
 import { useState } from "react";
@@ -77,17 +77,20 @@ export default function Main() {
           {makeInvoices && <li>{t("step-3")}</li>}
           {makeInvoices && <IbanInput value={iban} onInput={handleIbanInput} />}
           <li>
-            <span
-              dangerouslySetInnerHTML={{
-                __html: t("step-1", {
-                  link: `<a href="${linkToWebling}" target="_blank">Webling</a>`,
-                }),
+            <Trans
+              i18nKey="step-1"
+              components={{
+                webling: <a href={linkToWebling} target="_blank" />,
               }}
             />
             <ul>
-              <li dangerouslySetInnerHTML={{ __html: t("step-1-1") }} />
+              <li>
+                <Trans i18nKey="step-1-1" />
+              </li>
               {makeInvoices && (
-                <li dangerouslySetInnerHTML={{ __html: t("step-1-2") }} />
+                <li>
+                  <Trans i18nKey="step-1-2" />
+                </li>
               )}
             </ul>
           </li>

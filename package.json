@@ -3,27 +3,32 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
-    "i18next": "^22.4.12",
-    "i18next-browser-languagedetector": "^7.0.1",
+    "i18next": "^26",
+    "i18next-browser-languagedetector": "^8",
     "iban": "^0.0.14",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-dropzone": "^14.2.3",
-    "react-i18next": "^12.2.0",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.19.2/xlsx-0.19.2.tgz"
+    "react": "^19",
+    "react-dom": "^19",
+    "react-dropzone": "^19",
+    "react-i18next": "^17",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@types/iban": "^0.0.32",
-    "@types/react": "^18.0.28",
-    "@types/react-dom": "^18.0.11",
-    "@vitejs/plugin-react-swc": "^3.0.0",
-    "typescript": "^4.9.3",
-    "vite": "^4.5.2"
+    "@types/iban": "^0.0.35",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react-swc": "^4",
+    "typescript": "^7",
+    "vite": "^8",
+    "vitest": "^4"
   }
 }

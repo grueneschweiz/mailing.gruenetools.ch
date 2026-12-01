@@ -9,8 +9,8 @@ export default function App() {
   const { t } = useTranslation();
 
   useEffect(() => {
-    document.title = `mailing.gruenetoos.ch: ${t("title")}`;
-  }, []);
+    document.title = `mailing.gruenetools.ch: ${t("title")}`;
+  }, [t]);
 
   return (
     <>

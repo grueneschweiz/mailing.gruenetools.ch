@@ -3,7 +3,7 @@
   "intro": "Exportiere Adressen und optional Rechnungsdaten aus Webling, ziehe die Datei in die Dropzone hier unten und Du erhältst eine neue Excel-Datei mit allen Feldern, die Du für den Druck eines Mailings benötigst.",
   "invoices": "Rechnung mit Referenznummer",
   "addresses-only": "Nur Adressen",
-  "step-1": "Exportiere deine Adressen aus {{link}}:",
+  "step-1": "Exportiere deine Adressen aus <webling>Webling</webling>:",
   "step-1-1": "Wähle beim Export die Option <strong>alle</strong> Felder.",
   "step-1-2": "Exportiere die Daten aus der <strong>Buchhaltung</strong> (nur für Rechnungen).",
   "step-2": "Ziehe die exportierte Datei in den untenstehenden Kasten:",
@@ -19,7 +19,7 @@
   "missing-columns": "Die Spalten {{missingColumns}} sind erforderlich, aber nicht in der hochgeladenen Datei vorhanden. Exportiere die Datei erneut aus Webling und wähle beim Export die option ALLE Felder. Lade anschliessend die neue Datei hier wieder.",
   "multiple-files": "Lade eine Datei nach der anderen.",
   "privacy": "Die gesamte Verarbeitung findet in deinem Browser statt, es werden keine Daten an unseren Server übermittelt.",
-  "imprint": "Gebaut mit 💚 für dich von {{link}}.",
+  "imprint": "Gebaut mit 💚 für dich von <org>{{orgName}}</org>.",
   "org-name": "GRÜNE Schweiz",
-  "license": "Dies ist freie und quelloffene Software. Beteilige dich an der Weiterentwicklung auf {{link}}."
+  "license": "Dies ist freie und quelloffene Software. Beteilige dich an der Weiterentwicklung auf <github>GitHub</github>."
 }

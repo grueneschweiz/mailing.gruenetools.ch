@@ -13,7 +13,7 @@ export default function Uploader({ iban }: { iban: string }) {
   const onDrop = (acceptedFiles: File[]) => {
     setLoading(true);
     
-    // the timout is a hack to make the loading animation work
+    // the timeout is a hack to make the loading animation work
     // it makes sure, the loading state change is rendered before
     // a blocking thread starts processing the file
     window.setTimeout(() => {
@@ -38,15 +38,13 @@ export default function Uploader({ iban }: { iban: string }) {
   const { getRootProps, getInputProps, isDragActive, fileRejections } =
     useDropzone(dropzoneConfig);
 
-  if (fileRejections.length > 1 && error !== t("multiple-files")) {
-    setError(t("multiple-files"));
-  }
+  const shownError = fileRejections.length > 1 ? t("multiple-files") : error;
 
   const dropzoneClasses =
     "uploader__dropzone" +
     (isDragActive ? " dragging" : "") +
     (loading ? " loading" : "") +
-    (error ? " invalid" : "");
+    (shownError ? " invalid" : "");
 
   return (
     <>
@@ -64,7 +62,7 @@ export default function Uploader({ iban }: { iban: string }) {
           </div>
         )}
       </div>
-      {error && <p className="uploader__error">{error}</p>}
+      {shownError && <p className="uploader__error">{shownError}</p>}
     </>
   );
 }
