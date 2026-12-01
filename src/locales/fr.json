@@ -3,7 +3,7 @@
   "intro": "Exportez les adresses et éventuellement les données de facturation de Webling, puis glissez le fichier ainsi généré dans la zone prévue à cet effet ci-dessous et vous obtiendrez un nouveau fichier Excel avec tous les champs dont vous avez besoin pour imprimer un publipostage.",
   "invoices": "Facture avec numéro de référence",
   "addresses-only": "Adresses uniquement",
-  "step-1": "Exportez vos adresses de {{link}} :",
+  "step-1": "Exportez vos adresses de <webling>Webling</webling> :",
   "step-1-1": "Lors de l'exportation, choisissez l'option <strong>tous les champs</strong>.",
   "step-1-2": "Exportez les données de la <strong>Comptabilité</strong> (uniquement pour les factures).",
   "step-2": "Glissez le fichier exporté dans la zone ci-dessous :",
@@ -17,9 +17,9 @@
   "missing-invoice-columns-all": "Le fichier fourni ne contient pas les colonnes de facturation nécessaires. Exportez à nouveau le fichier depuis la section COMPTABILITE de Webling et téléversez le nouveau fichier ici.",
   "missing-invoice-columns": "Les colonnes {{missingColumns}} sont nécessaires, mais ne figurent pas dans le fichier téléversé. Exportez à nouveau le fichier depuis la section COMPTABILITE de Webling et téléversez le nouveau fichier ici.",
   "missing-columns": "Les colonnes {{missingColumns}} sont nécessaires, mais ne figurent pas dans le fichier téléversé. Exportez à nouveau le fichier depuis Webling et choisissez l'option TOUS les champs lors de l'exportation. Téléversez ensuite le nouveau fichier ici.",
-  "multiple-files": "Téléversez un soul fichier à la fois.",
+  "multiple-files": "Téléversez un seul fichier à la fois.",
   "privacy": "Toute l'opération se déroule sur votre navigateur, aucune donnée n'est transmise à notre serveur.",
-  "imprint": "Construit avec 💚 pour vous par {{link}}.",
+  "imprint": "Construit avec 💚 pour vous par <org>{{orgName}}</org>.",
   "org-name": "les VERT-E-S suisses",
-  "license": "C'est un logiciel libre et open source. Participez à son développement sur {{link}}."
+  "license": "C'est un logiciel libre et open source. Participez à son développement sur <github>GitHub</github>."
 }

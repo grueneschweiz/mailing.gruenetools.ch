@@ -27,7 +27,7 @@ const inputBaseKeys = [
 
 const inputInvoiceDEKeys = [
   "Status",
-  "Erstellt am",
+  "Rechnungsdatum",
   "Titel",
   "Betrag",
   "Restbetrag",
@@ -100,6 +100,18 @@ export function processExcel(
   buffer: string | ArrayBuffer | null,
   iban: string
 ) {
+  const wb = createMailingWorkbook(buffer, iban);
+  writeFileXLSX(wb, "mailing.xlsx", { compression: true });
+}
+
+/**
+ * Transform the uploaded Webling export into the mailing workbook.
+ * Pure function (no download), so it can be tested.
+ */
+export function createMailingWorkbook(
+  buffer: string | ArrayBuffer | null,
+  iban: string
+) {
   // read excel
   const workbook = read(buffer);
   const sheetName = workbook.SheetNames[0];
@@ -125,13 +137,13 @@ export function processExcel(
     data[index] = processRow(row, iban, outputCols);
   });
 
-  // create a new excel file with the processed data and download it
+  // create a new excel file with the processed data
   const ws = utils.json_to_sheet(data, {
     header: [...generatedOutputKeys, ...inputBaseKeys, ...invoiceColumns],
   });
   const wb = utils.book_new();
   utils.book_append_sheet(wb, ws, "Data");
-  writeFileXLSX(wb, "mailing.xlsx", { compression: true });
+  return wb;
 }
 
 function validateMemberColumns(columnKeys: string[]) {
